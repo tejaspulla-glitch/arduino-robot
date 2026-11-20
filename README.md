@@ -1,2 +1,2 @@
 # arduino-robot
-A documentation of the process and detailed steps I take as I go through the process of building an obstacle-avoiding robot using an arduino as a beginner. This is the 2nd step of my robotics learning journey following the fundamentals.
+This repo contains a list of circuits that I built using an Arduino, as well as the code to run them. The circuits range from complete beginner-level contraptions to intermediate projects that will be instrumental in making the obstacle-avoiding robot.

@@ -5,3 +5,7 @@ This folder contains the foundational projects that directly build towards the f
 ## Projects
 - **Potentiometer-controlled-led:** Uses a potentiometer as input to control the brightness of an LED.
 - **Potentiometer-controlled-servo:** Uses a potentiometer as input to control the alignment of a servo.
+
+## Video Demonstrations
+
+The following videos demonstrate the circuits operating in Tinkercad.

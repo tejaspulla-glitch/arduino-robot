@@ -11,3 +11,5 @@ This folder contains the foundational projects that directly build towards the f
 The following videos demonstrate the circuits operating in Tinkercad.
 
 https://github.com/user-attachments/assets/7eef83d5-5fc8-4001-97f7-d24fb8699361
+
+https://github.com/user-attachments/assets/8083f684-fd2f-4d60-b377-9fed3519aae4

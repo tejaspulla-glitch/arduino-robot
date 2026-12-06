@@ -3,8 +3,8 @@
 This folder contains all the circuits I built to demonstrate an understanding of how an HC-SR04 sensor works and how I will be using the sensor in my final project of building an obstacle-avoiding robot.
 
 ## Projects
--**01-ultrasonic-sensor:** An HC-SR04 sensor connected in a functioning circuit, along with the Python code to plot its data.
--**02-servo-mounted-radar-scanner:** An HC-SR04 sensor mounted on a rotating servo, along with Python code to plot the polar graph with its data.
+- **01-ultrasonic-sensor:** An HC-SR04 sensor connected in a functioning circuit, along with the Python code to plot its data.
+- **02-servo-mounted-radar-scanner:** An HC-SR04 sensor mounted on a rotating servo, along with Python code to plot the polar graph with its data.
 
 ## Video Demonstration
 The following videos demonstrate the circuits operating in Tinkercad.

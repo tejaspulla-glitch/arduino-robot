@@ -1,30 +1,23 @@
-# Arduino Robot Projects
+# Arduino Robot
 
-A hands-on collection of Arduino circuits and sketches, organized as a learning path from basic digital outputs to motor control. The projects explore LEDs, buttons, serial input, potentiometers, a servo, and bidirectional motor control as building blocks for an object-avoiding robot.
-
-> **Project status:** This repository contains learning exercises and circuit prototypes. It is not, by itself, a complete object-avoiding robot: no obstacle sensor or integrated robot build is documented here yet.
-
-## Contents
-
-- [Learning path](#learning-path)
-- [Repository layout](#repository-layout)
-- [Requirements](#requirements)
-- [Getting started](#getting-started)
-- [Projects](#projects)
-- [Circuit and safety notes](#circuit-and-safety-notes)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License](#license)
+A step-by-step Arduino learning repository documenting the build of an
+obstacle-avoiding robot. The projects progress from basic LEDs and inputs
+through motor control and ultrasonic sensing to the final robot sketch.
 
 ## Learning path
 
 The numbered folders are intended to be explored in order:
 
-1. **Arduino fundamentals** — digital outputs, user input, RGB LEDs, and buttons.
-2. **Foundational projects** — use a potentiometer to control LED brightness and servo position.
-3. **Motor controls** — experiment with direction and speed control as preparation for a mobile robot.
+1. **Arduino fundamentals** - LEDs, RGB LEDs, Serial input, and buttons.
+2. **Foundational projects** - potentiometer-controlled LEDs and servos.
+3. **Motor controls** - bidirectional motor direction and speed control.
+4. **Sensor controls** - HC-SR04 distance measurements and a servo-mounted
+   radar scanner.
+5. **Object-avoiding robot** - the completed Arduino sketch that combines
+   motor control, an ultrasonic sensor, and a scanning servo.
 
-Each `.ino` file is a separate Arduino sketch. Open and upload one sketch at a time; sketches in this repository are not a single combined program.
+Each `.ino` file is a separate Arduino sketch. Open and upload one sketch at
+a time unless it belongs to a complete robot build.
 
 ## Repository layout
 
@@ -45,84 +38,115 @@ Each `.ino` file is a separate Arduino sketch. Open and upload one sketch at a t
 ├── 03-motor-controls/
 │   ├── 01-bidirectional-motor-control.ino
 │   └── README.md
+├── 04-sensor-controls/
+│   ├── 01-ultrasonic-sensor/
+│   │   ├── 01-ultrasonic-sensor.ino
+│   │   └── 01-ultrasonic-sensor.py
+│   ├── 02-servo-mounted-radar-scanner/
+│   │   ├── 02-servo-mounted-radar-scanner.ino
+│   │   └── 02-servo-mounted-radar-scanner.py
+│   ├── Images/
+│   └── README.md
+├── 05-object-avoiding-robot/
+│   ├── 01-circuit.ino
+│   └── README.md
 └── README.md
 ```
 
-Folder-level README files may include additional project notes and demonstrations.
-
 ## Requirements
 
-- An Arduino-compatible development board. The sketches use conventional Arduino APIs; check that each pin and feature is supported by your particular board.
-- A USB data cable and the [Arduino IDE](https://www.arduino.cc/en/software), or another Arduino-compatible build/upload workflow.
-- The components required by the circuit you are building, such as LEDs, current-limiting resistors, push buttons, a potentiometer, a servo, and a motor driver for the motor exercise.
-- The Arduino **Servo** library for `02-foundational-projects/02-potentiometer-controlled-servo.ino`. It is commonly bundled with the Arduino IDE; install it through the IDE's Library Manager if it is missing.
+- An Arduino-compatible board.
+- A USB data cable and the [Arduino IDE](https://www.arduino.cc/en/software).
+- LEDs, resistors, buttons, a potentiometer, a servo, an HC-SR04 ultrasonic
+  sensor, motor driver hardware, and motors as required by each project.
+- The Arduino `Servo` library for the servo projects.
+- Python 3 and Matplotlib for the sensor data plots.
 
-The repository does not currently provide a complete bill of materials, wiring diagram, or pin-by-pin circuit schematic for every sketch. Confirm the circuit and component ratings before applying power.
+Install Python plotting dependencies with:
+
+```bash
+pip install matplotlib
+```
+
+Always verify pin assignments and the voltage/current requirements of every
+component before applying power.
 
 ## Getting started
 
-1. Install the Arduino IDE and the board package for your board, if needed.
-2. Choose a project and read its folder-level README.
-3. Connect the circuit using the pin assignments in the sketch and your circuit diagram. Use a current-limiting resistor with each bare LED.
-4. Open the `.ino` file in the Arduino IDE. If prompted, place it in a sketch folder with the same name as the file.
-5. Select the correct board and port from the **Tools** menu, then compile and upload.
-6. If the sketch uses serial input or prints readings, open **Tools → Serial Monitor** and select the baud rate used by that sketch's `Serial.begin(...)` call. For text input, set a suitable line ending if the sketch expects one.
-7. Change one input or component at a time and observe how the circuit responds.
+1. Install the Arduino IDE and the board package for your Arduino board.
+2. Open a project folder and read its folder-level README.
+3. Build the circuit using the sketch's pin assignments.
+4. Open the `.ino` file in the Arduino IDE.
+5. Select the board and port under **Tools**, then compile and upload.
+6. Open the Serial Monitor at `9600` baud when the sketch prints readings or
+   expects Serial input.
 
 ## Projects
 
-### 01 — Arduino fundamentals
+### 01 - Arduino fundamentals
 
-These first exercises practice digital output and simple input handling.
+| Sketch | What it demonstrates |
+| --- | --- |
+| [`01-multi-led-circuits.ino`](01-arduino-fundamentals/01-multi-led-circuits.ino) | Sequential LED output. |
+| [`02-user-input-based-circuits.ino`](01-arduino-fundamentals/02-user-input-based-circuits.ino) | Selecting an LED with Serial input. |
+| [`03-rgb-led.ino`](01-arduino-fundamentals/03-rgb-led.ino) | Cycling RGB LED channels for a specified number of repetitions. |
+| [`04-buttons.ino`](01-arduino-fundamentals/04-buttons.ino) | Using a button to toggle an LED. |
+| [`05-rgb-led-using-buttons.ino`](01-arduino-fundamentals/05-rgb-led-using-buttons.ino) | Controlling RGB channels with three buttons. |
 
-| Sketch | What it demonstrates | Main interaction |
-| --- | --- | --- |
-| [`01-multi-led-circuits.ino`](01-arduino-fundamentals/01-multi-led-circuits.ino) | Turns four LEDs on and off in sequence. | Repeating timed output on pins 13, 12, 11, and 10. |
-| [`02-user-input-based-circuits.ino`](01-arduino-fundamentals/02-user-input-based-circuits.ino) | Selects one of three LEDs from text entered over Serial. | Enter `green`, `blue`, or `yellow` in Serial Monitor; the sketch uses 9600 baud. |
-| [`03-rgb-led.ino`](01-arduino-fundamentals/03-rgb-led.ino) | Cycles red, blue, and green LED channels for a user-selected number of repetitions. | Enter a number over Serial Monitor; the sketch uses 9600 baud. |
-| [`04-buttons.ino`](01-arduino-fundamentals/04-buttons.ino) | Toggles an LED when a button is pressed. | Button input on pin 2 and LED output on pin 7. |
-| [`05-rgb-led-using-buttons.ino`](01-arduino-fundamentals/05-rgb-led-using-buttons.ino) | Toggles the red, green, and blue channels independently with buttons. | Three button inputs and three LED outputs; see the sketch for pin assignments. |
+### 02 - Foundational projects
 
-### 02 — Foundational projects
+| Sketch | What it demonstrates |
+| --- | --- |
+| [`01-potentiometer-controlled-led.ino`](02-foundational-projects/01-potentiometer-controlled-led.ino) | Mapping an analog potentiometer reading to PWM LED brightness. |
+| [`02-potentiometer-controlled-servo.ino`](02-foundational-projects/02-potentiometer-controlled-servo.ino) | Mapping an analog potentiometer reading to a servo angle. |
 
-These exercises use an analog potentiometer reading to control an output.
+**Demonstrations:** [Potentiometer-controlled LED](https://github.com/user-attachments/assets/7eef83d5-5fc8-4001-97f7-d24fb8699361)
+and [potentiometer-controlled servo](https://github.com/user-attachments/assets/8083f684-fd2f-4d60-b377-9fed3519aae4).
 
-| Sketch | What it demonstrates | Main interaction |
-| --- | --- | --- |
-| [`01-potentiometer-controlled-led.ino`](02-foundational-projects/01-potentiometer-controlled-led.ino) | Reads a potentiometer and maps the reading to LED brightness using PWM. | Potentiometer on A2; LED output on pin 10. Prints readings at 9600 baud. |
-| [`02-potentiometer-controlled-servo.ino`](02-foundational-projects/02-potentiometer-controlled-servo.ino) | Maps the potentiometer position to a servo angle. | Potentiometer on A2; servo signal on pin 9. Uses the Servo library. |
+### 03 - Motor controls
 
-**Demonstrations:** [Potentiometer-controlled LED](https://github.com/user-attachments/assets/7eef83d5-5fc8-4001-97f7-d24fb8699361) · [Potentiometer-controlled servo](https://github.com/user-attachments/assets/8083f684-fd2f-4d60-b377-9fed3519aae4)
-
-### 03 — Motor controls
-
-| Sketch | What it demonstrates | Main interaction |
-| --- | --- | --- |
-| [`01-bidirectional-motor-control.ino`](03-motor-controls/01-bidirectional-motor-control.ino) | Reads two direction buttons and a potentiometer for direction and PWM speed control. | Direction button inputs on pins 2 and 3, potentiometer on A0, PWM output on pin 11; see the sketch for the other control pins. |
+| Sketch | What it demonstrates |
+| --- | --- |
+| [`01-bidirectional-motor-control.ino`](03-motor-controls/01-bidirectional-motor-control.ino) | Bidirectional motor control using two buttons and potentiometer-based PWM speed control. |
 
 **Demonstration:** [Bidirectional motor control in Tinkercad](https://github.com/user-attachments/assets/895ac8a3-509a-4333-af53-3a0df9b1ad18)
 
+### 04 - Sensor controls
+
+| File | What it demonstrates |
+| --- | --- |
+| [`01-ultrasonic-sensor.ino`](04-sensor-controls/01-ultrasonic-sensor/01-ultrasonic-sensor.ino) | Measuring distance with an HC-SR04 and printing centimeters over Serial. |
+| [`01-ultrasonic-sensor.py`](04-sensor-controls/01-ultrasonic-sensor/01-ultrasonic-sensor.py) | Plotting distance samples from `distances.txt` as a time series. |
+| [`02-servo-mounted-radar-scanner.ino`](04-sensor-controls/02-servo-mounted-radar-scanner/02-servo-mounted-radar-scanner.ino) | Sweeping a servo and logging angle/distance pairs over Serial. |
+| [`02-servo-mounted-radar-scanner.py`](04-sensor-controls/02-servo-mounted-radar-scanner/02-servo-mounted-radar-scanner.py) | Plotting `scan_data.csv` as a polar radar scan. |
+
+### 05 - Object-avoiding robot
+
+[`01-circuit.ino`](05-object-avoiding-robot/01-circuit.ino) combines an
+HC-SR04 sensor, a scanning servo, and motor-driver outputs. It moves forward
+when the path is clear, checks left and right when an obstacle is detected,
+and turns toward the farther open direction or reverses and turns if both
+directions are blocked.
+
+Demonstration: [Object-avoiding robot in Tinkercad](https://github.com/user-attachments/assets/6da0edec-c7a7-4fa0-8d1e-eb4fffa23c01)
+
 ## Circuit and safety notes
 
-- **Do not connect a bare LED directly to an Arduino output.** Use a suitable current-limiting resistor and observe LED polarity.
-- **Do not power a motor directly from an Arduino I/O pin.** Use a motor driver or H-bridge rated for the motor's voltage and current. Follow the driver's wiring guidance, and use an appropriate motor power supply. Share ground with the Arduino when required by the driver circuit.
-- A servo may draw more current than a board's regulator or USB supply can provide. Use a suitable supply if needed, and connect grounds appropriately.
-- Pin capabilities vary by board. In particular, PWM-capable pins and analog pin labels are not identical across all Arduino-compatible boards.
-- Disconnect power before changing wiring. Verify supply voltage, polarity, and component ratings before powering the circuit.
-- The code is a learning starting point, not a substitute for checking the actual schematic and hardware.
-
-## Troubleshooting
-
-- **Sketch does not compile:** Select the correct board package and check that the Servo library is installed for the servo exercise.
-- **No board or port appears:** Check that the USB cable supports data, reconnect the board, and install any required USB/board drivers.
-- **Serial interaction does not work:** Match Serial Monitor's baud rate to `Serial.begin(...)` in the sketch. Text-input projects may also depend on the selected line ending.
-- **LEDs behave unexpectedly:** Check polarity, resistor placement, wiring, and that the sketch's pin numbers match the circuit. For RGB LEDs, confirm whether the part is common-anode or common-cathode and wire it accordingly.
-- **Motor or servo resets the board:** Check for an inadequate supply, excessive load, or incorrect driver wiring. Do not draw motor current from an Arduino I/O pin.
+- Never connect a bare LED directly to an Arduino output; use an appropriate
+  current-limiting resistor.
+- Never power motors directly from Arduino I/O pins. Use a suitable motor
+  driver/H-bridge and external motor supply, with grounds connected as
+  required by the driver.
+- A servo may need more current than USB or the Arduino regulator can provide.
+- Disconnect power before changing wiring. Verify pin assignments, supply
+  voltage, polarity, and component ratings for your board and hardware.
 
 ## Contributing
 
-Suggestions, corrections, circuit notes, and tested improvements are welcome. When contributing a project, include its sketch, a clear wiring diagram or circuit description, the component list, board assumptions, and any required libraries. Keep each independently uploadable experiment in its own sketch and document its pin assignments.
+Include the sketch, a clear circuit description or wiring diagram, component
+list, board assumptions, and required libraries with any contributed project.
 
 ## License
 
-No license is currently specified in this repository. Unless a license is added, standard copyright applies; please contact the repository owner before reusing or redistributing the code.
+No license is currently specified. Standard copyright applies unless a license
+is added.
